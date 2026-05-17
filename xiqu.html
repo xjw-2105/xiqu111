@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>留住这一位观众</title>
+<style>
+/* ── 设计令牌 ─────────────────────────────── */
+:root {
+  --font-display: 'Songti SC', 'Noto Serif SC', 'STSong', 'SimSun', 'KaiTi', serif;
+  --font-body:    'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+
+  --color-bg:            #0e0c0b;
+  --color-surface:       #161210;
+  --color-surface-2:     #1e1916;
+  --color-surface-offset:#261f1b;
+  --color-border:        rgba(220,180,120,0.14);
+  --color-divider:       rgba(220,180,120,0.08);
+
+  --color-text:          #e8dfd0;
+  --color-text-muted:    #a09080;
+  --color-text-faint:    #5a4e44;
+  --color-text-inverse:  #0e0c0b;
+
+  --color-primary:       #9b2335;
+  --color-primary-hover: #b52a40;
+  --color-primary-active:#7a1a28;
+  --color-primary-glow:  rgba(155,35,53,0.25);
+
+  --color-gold:          #c8a45a;
+  --color-gold-dim:      #7a6030;
+  --color-gold-glow:     rgba(200,164,90,0.18);
+
+  --color-stat-a: #e06060;
+  --color-stat-b: #7ec8a0;
+  --color-stat-c: #e8c06a;
+  --color-stat-d: #9ab0e0;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.6);
+  --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── 重置 ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: none; text-size-adjust: none; -webkit-font-smoothing: antialiased; }
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(155,35,53,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(90,40,20,0.10) 0%, transparent 60%);
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-6) var(--space-4) var(--space-10);
+  overflow-x: hidden;
+}
+h1,h2,h3 { text-wrap: balance; line-height: 1.2; }
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── 舞台浮尘动画 ────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(1px 1px at 15% 25%, rgba(200,164,90,0.25), transparent),
+    radial-gradient(1px 1px at 45% 40%, rgba(200,164,90,0.2), transparent),
+    radial-gradient(1.5px 1.5px at 70% 30%, rgba(200,164,90,0.18), transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(200,164,90,0.22), transparent),
+    radial-gradient(1.5px 1.5px at 85% 55%, rgba(200,164,90,0.2), transparent),
+    radial-gradient(1px 1px at 55% 70%, rgba(200,164,90,0.15), transparent),
+    radial-gradient(1px 1px at 10% 80%, rgba(200,164,90,0.18), transparent),
+    radial-gradient(1.5px 1.5px at 90% 75%, rgba(200,164,90,0.2), transparent);
+  animation: dustDrift 30s linear infinite;
+}
+@keyframes dustDrift {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+  25%  { transform: translateY(-8px) rotate(1deg); opacity: 1; }
+  50%  { transform: translateY(2px) rotate(-0.5deg); opacity: 0.6; }
+  75%  { transform: translateY(-4px) rotate(0.5deg); opacity: 0.9; }
+  100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+}
+
+/* ── 装饰纹 ───────────────────────────────── */
+.pattern-border { position: relative; }
+.pattern-border::before, .pattern-border::after {
+  content: '';
+  display: block; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-dim), var(--color-gold), var(--color-gold-dim), transparent);
+  opacity: 0.6; margin: 0;
+}
+
+/* ── 游戏容器 ─────────────────────────────── */
+#app {
+  width: 100%; max-width: 680px;
+  display: flex; flex-direction: column; gap: var(--space-5);
+  position: relative; z-index: 1;
+}
+
+/* ── 头部 ─────────────────────────────────── */
+.game-header {
+  text-align: center;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+}
+.logo-mark {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.logo-icon {
+  width: 36px; height: 36px; color: var(--color-gold); flex-shrink: 0;
+}
+.game-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl); font-weight: 700;
+  color: var(--color-text); letter-spacing: 0.04em;
+  text-shadow: 0 2px 20px rgba(155,35,53,0.4);
+}
+.game-subtitle {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  margin-top: var(--space-2); letter-spacing: 0.06em;
+}
+.gold-rule {
+  width: 120px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: var(--space-4) auto 0; opacity: 0.5;
+}
+
+/* ── 进度指示 ─────────────────────────────── */
+.round-indicator {
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--space-3);
+}
+.round-pip {
+  width: 10px; height: 10px; border-radius: var(--radius-full);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.round-pip.active { background: var(--color-primary); box-shadow: 0 0 8px var(--color-primary-glow); }
+.round-pip.done   { background: var(--color-gold-dim); border-color: var(--color-gold); }
+.round-label { font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.08em; }
+
+/* ── 指标栏 ─────────────────────────────────── */
+.stats-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 480px) {
+  .stats-panel { grid-template-columns: 1fr; gap: var(--space-3); padding: var(--space-4); }
+}
+.stat-item { display: flex; flex-direction: column; gap: var(--space-1); }
+.stat-label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.05em;
+}
+.stat-value {
+  font-family: var(--font-display); font-size: var(--text-sm);
+  font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: color var(--transition);
+}
+.stat-track {
+  height: 6px; background: var(--color-surface-offset);
+  border-radius: var(--radius-full); overflow: hidden; position: relative;
+}
+.stat-fill {
+  height: 100%; border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.stat-fill::after {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+  width: 4px; border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.5); filter: blur(1px);
+}
+[data-stat="attendance"] .stat-fill { background: var(--color-stat-a); box-shadow: 0 0 6px rgba(224,96,96,0.4); }
+[data-stat="retention"]  .stat-fill { background: var(--color-stat-b); box-shadow: 0 0 6px rgba(126,200,160,0.4); }
+[data-stat="actor"]      .stat-fill { background: var(--color-stat-c); box-shadow: 0 0 6px rgba(232,192,106,0.4); }
+[data-stat="heritage"]   .stat-fill { background: var(--color-stat-d); box-shadow: 0 0 6px rgba(154,176,224,0.4); }
+[data-stat="attendance"] .stat-value { color: var(--color-stat-a); }
+[data-stat="retention"]  .stat-value { color: var(--color-stat-b); }
+[data-stat="actor"]      .stat-value { color: var(--color-stat-c); }
+[data-stat="heritage"]   .stat-value { color: var(--color-stat-d); }
+
+@keyframes numBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.stat-value.bumping { animation: numBump 0.5s cubic-bezier(0.16,1,0.3,1); }
+
+/* 指标整体入场 */
+@keyframes statSlideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.stat-item { animation: statSlideIn 0.5s ease both; }
+.stat-item:nth-child(1) { animation-delay: 0.05s; }
+.stat-item:nth-child(2) { animation-delay: 0.12s; }
+.stat-item:nth-child(3) { animation-delay: 0.19s; }
+.stat-item:nth-child(4) { animation-delay: 0.26s; }
+
+/* ── 问题卡 ─────────────────────────────────── */
+.question-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+  animation: cardIn 0.45s ease both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.scene-tag {
+  display: inline-block;
+  font-size: var(--text-xs); color: var(--color-gold);
+  background: rgba(200,164,90,0.10);
+  border: 1px solid rgba(200,164,90,0.25);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+  letter-spacing: 0.08em; margin-bottom: var(--space-4);
+}
+.question-text {
+  font-family: var(--font-display);
+  font-size: var(--text-lg); font-weight: 600;
+  line-height: 1.55; color: var(--color-text);
+  margin-bottom: var(--space-5);
+}
+.question-context {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-top: calc(-1 * var(--space-3)); margin-bottom: var(--space-5);
+  font-style: italic;
+  border-left: 2px solid var(--color-gold-dim);
+  padding-left: var(--space-3);
+}
+
+/* ── 选项按钮 ────────────────────────────────── */
+.choices {
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.choice-btn {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: left; font-size: var(--text-base); line-height: 1.55;
+  color: var(--color-text);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  cursor: pointer; min-height: 56px;
+  word-break: break-word;
+}
+.choice-btn:hover:not(:disabled) {
+  background: var(--color-surface-offset);
+  border-color: rgba(200,164,90,0.3);
+  box-shadow: 0 0 0 1px rgba(200,164,90,0.12), var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.choice-btn:active:not(:disabled) { transform: translateY(0); background: var(--color-surface-offset); }
+.choice-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.choice-btn.selected {
+  background: rgba(155,35,53,0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary-glow), inset 0 0 20px rgba(155,35,53,0.06);
+  opacity: 1;
+}
+.choice-letter {
+  flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-xs); font-family: var(--font-display);
+  font-weight: 600; color: var(--color-text-muted);
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+  margin-top: 1px;
+}
+.choice-btn.selected .choice-letter {
+  border-color: var(--color-primary); color: var(--color-text);
+  background: rgba(155,35,53,0.25);
+}
+
+/* ── 反馈区 ──────────────────────────────────── */
+.feedback-box {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  line-height: 1.65; display: none;
+  animation: fadeSlideUp 0.4s ease both;
+}
+.feedback-box.visible { display: block; }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.feedback-box .delta-tags {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.delta-tag {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: var(--text-xs); font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px; border-radius: var(--radius-full);
+  background: var(--color-surface-offset);
+}
+.delta-tag.pos { color: #7ec8a0; border: 1px solid rgba(126,200,160,0.3); }
+.delta-tag.neg { color: #e06060; border: 1px solid rgba(224,96,96,0.3); }
+.delta-tag.neu { color: var(--color-text-muted); border: 1px solid var(--color-border); }
+
+/* ── 继续按钮 ─────────────────────────────────── */
+.next-btn {
+  display: none; width: 100%;
+  padding: var(--space-4) var(--space-6); margin-top: var(--space-4);
+  background: var(--color-primary); color: #fff;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-display); font-size: var(--text-base);
+  font-weight: 600; letter-spacing: 0.06em; text-align: center;
+  box-shadow: 0 4px 20px var(--color-primary-glow);
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+  animation: fadeSlideUp 0.35s ease both;
+}
+.next-btn.visible { display: block; }
+.next-btn:hover { background: var(--color-primary-hover); transform: translateY(-2px); box-shadow: 0 6px 28px var(--color-primary-glow); }
+.next-btn:active { transform: translateY(0); }
+
+/* ── 结局界面 ─────────────────────────────────── */
+#ending-screen {
+  display: none; flex-direction: column; gap: var(--space-6);
+  text-align: center; padding: var(--space-8) var(--space-4);
+  animation: fadeIn 0.6s ease both;
+}
+#ending-screen.visible { display: flex; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ending-icon { font-size: 3.5rem; line-height: 1; animation: iconReveal 0.7s ease both; }
+@keyframes iconReveal {
+  0%   { transform: scale(0.3); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.ending-title {
+  font-family: var(--font-display); font-size: var(--text-xl);
+  font-weight: 700; color: var(--color-text); margin-top: var(--space-2);
+}
+.ending-subtitle {
+  font-size: var(--text-sm); color: var(--color-gold);
+  letter-spacing: 0.06em; margin-top: var(--space-1);
+}
+.ending-desc {
+  font-size: var(--text-base); color: var(--color-text-muted);
+  line-height: 1.7; max-width: 48ch; margin: 0 auto;
+}
+.ending-scores {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-3); max-width: 340px; margin: 0 auto; width: 100%;
+}
+.ending-score-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--space-1);
+}
+.ending-score-label { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ending-score-val { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; }
+
+/* ── 决策旅程（结局展示） ──────────────────── */
+.decision-journey {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  text-align: left;
+  max-width: 400px; margin: 0 auto; width: 100%;
+}
+.decision-journey h3 {
+  font-family: var(--font-display); font-size: var(--text-sm);
+  font-weight: 600; color: var(--color-gold);
+  margin-bottom: var(--space-3); letter-spacing: 0.06em;
+  text-align: center;
+}
+.journey-item {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: var(--text-xs);
+}
+.journey-item:last-child { border-bottom: none; }
+.journey-round {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: var(--radius-full);
+  background: var(--color-primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700;
+}
+.journey-content { color: var(--color-text-muted); line-height: 1.55; }
+.journey-content strong { color: var(--color-text); }
+
+/* ── 重新开始按钮 ─────────────────────────────── */
+.restart-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2); padding: var(--space-4) var(--space-10);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  font-family: var(--font-display); font-size: var(--text-base);
+  font-weight: 600; letter-spacing: 0.06em; color: var(--color-text);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  margin: 0 auto; min-height: 56px;
+}
+.restart-btn:hover {
+  background: var(--color-surface-offset);
+  border-color: rgba(200,164,90,0.4);
+  box-shadow: 0 0 20px var(--color-gold-glow);
+  transform: translateY(-2px);
+}
+.restart-btn:active { transform: translateY(0); }
+
+/* ── 装饰图案 ─────────────────────────────────── */
+.ornament {
+  color: var(--color-gold-dim); opacity: 0.5;
+  font-size: 1rem; letter-spacing: 0.3em; text-align: center;
+  font-family: var(--font-display);
+}
+
+/* ── 开始界面 ─────────────────────────────────── */
+#start-screen {
+  display: flex; flex-direction: column; gap: var(--space-6);
+  text-align: center; padding: var(--space-8) var(--space-4);
+  animation: fadeIn 0.7s ease both;
+}
+#start-screen.hidden { display: none; }
+.start-intro {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  line-height: 1.75; max-width: 46ch; margin: 0 auto;
+}
+.start-rules {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
+  text-align: left;
+}
+.start-rules h3 {
+  font-family: var(--font-display); font-size: var(--text-sm);
+  font-weight: 600; color: var(--color-gold);
+  margin-bottom: var(--space-3); letter-spacing: 0.06em;
+}
+.start-rules ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.start-rules li {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  padding-left: var(--space-5); position: relative; line-height: 1.55;
+}
+.start-rules li::before {
+  content: '◆'; position: absolute; left: 0;
+  color: var(--color-gold-dim); font-size: 0.6em; top: 0.3em;
+}
+.start-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2); padding: var(--space-5) var(--space-12);
+  background: var(--color-primary); color: #fff;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-display); font-size: var(--text-lg);
+  font-weight: 700; letter-spacing: 0.08em;
+  box-shadow: 0 4px 28px var(--color-primary-glow);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  min-height: 64px;
+}
+.start-btn:hover { background: var(--color-primary-hover); transform: translateY(-2px); box-shadow: 0 6px 36px var(--color-primary-glow); }
+.start-btn:active { transform: translateY(0); }
+
+/* ── 扫码分享区 ────────────────────────────── */
+.share-section {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--space-3);
+}
+.share-section h3 {
+  font-family: var(--font-display); font-size: var(--text-sm);
+  font-weight: 600; color: var(--color-gold);
+  letter-spacing: 0.06em;
+}
+.share-url-row {
+  display: flex; align-items: center; gap: var(--space-2);
+  width: 100%; max-width: 360px;
+}
+.share-url {
+  flex: 1; font-size: var(--text-xs); color: var(--color-text-muted);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: monospace; user-select: all;
+}
+.copy-btn {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-offset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs); color: var(--color-text);
+  transition: background var(--transition), border-color var(--transition);
+  min-height: 36px;
+}
+.copy-btn:hover { background: var(--color-surface-2); border-color: var(--color-gold-dim); }
+.copy-btn.copied { color: #7ec8a0; border-color: rgba(126,200,160,0.4); }
+.qr-img {
+  width: 160px; height: 160px; border-radius: var(--radius-lg);
+  border: 4px solid #fff; background: #fff;
+  image-rendering: pixelated;
+}
+.qr-note {
+  font-size: var(--text-xs); color: var(--color-text-faint);
+}
+
+/* ── 教师模式 ──────────────────────────────── */
+.teacher-badge {
+  display: inline-block;
+  font-size: var(--text-xs); color: #e8c06a;
+  background: rgba(232,192,106,0.1);
+  border: 1px solid rgba(232,192,106,0.3);
+  border-radius: var(--radius-full);
+  padding: 2px 10px; letter-spacing: 0.05em;
+}
+.teacher-preview {
+  background: var(--color-surface-2);
+  border: 1px dashed rgba(232,192,106,0.25);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  line-height: 1.65;
+}
+.teacher-preview summary {
+  cursor: pointer; color: var(--color-gold); font-weight: 600;
+  letter-spacing: 0.04em; user-select: none;
+}
+.teacher-preview table {
+  width: 100%; margin-top: var(--space-2);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.teacher-preview td, .teacher-preview th {
+  padding: 3px 6px; text-align: center;
+}
+.teacher-preview th { color: var(--color-text-faint); font-weight: 500; }
+.teacher-preview .td-pos { color: #7ec8a0; }
+.teacher-preview .td-neg { color: #e06060; }
+
+/* ── 游戏区 ────────────────────────────────── */
+#game-screen { display: none; flex-direction: column; gap: var(--space-5); }
+#game-screen.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- 头部 -->
+  <header class="game-header">
+    <div class="logo-mark">
+      <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="戏曲面谱图标">
+        <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+        <path d="M18 6 C10 6, 5 12, 5 18 C5 26, 10 30, 18 30 C26 30, 31 26, 31 18 C31 12, 26 6, 18 6Z" stroke="currentColor" stroke-width="1.2" fill="rgba(155,35,53,0.15)"/>
+        <path d="M12 16 Q14 14, 16 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M20 16 Q22 14, 24 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M14 22 Q18 25, 22 22" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path d="M9 14 Q18 8, 27 14" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <h1 class="game-title">留住这一位观众</h1>
+    <p class="game-subtitle">北京戏曲文化生态 · 互动决策体验</p>
+    <div class="gold-rule"></div>
+  </header>
+
+  <!-- 开始界面 -->
+  <section id="start-screen" aria-label="游戏开始">
+    <p class="start-intro">
+      你是一位戏曲剧场的运营者。<br>
+      台下那一位观众，也许会成为传承的起点——<br>
+      也许，只是路过。<br>
+      三轮决策，能留住他吗？
+    </p>
+    <div class="start-rules">
+      <h3>游戏规则</h3>
+      <ul>
+        <li>共 3 个回合，每回合面对一个真实困境</li>
+        <li>每次选择影响四项指标：到场人数、留存率、演员状态、传承值</li>
+        <li>第 3 回合结束后，根据综合得分揭晓结局</li>
+        <li>没有标准答案，每种选择都有代价</li>
+      </ul>
+    </div>
+
+    <!-- 扫码分享 -->
+    <div class="share-section" id="share-section">
+      <h3>📱 扫码参与</h3>
+      <img class="qr-img" id="qr-img" src="" alt="QR Code" style="display:none;">
+      <div class="share-url-row">
+        <span class="share-url" id="share-url">加载中…</span>
+        <button class="copy-btn" id="copy-btn" type="button">复制链接</button>
+      </div>
+      <p class="qr-note">打开此页，用手机扫码或复制链接发给学生</p>
+    </div>
+
+    <button class="start-btn" id="start-btn" type="button" aria-label="开始游戏">
+      ▷ &nbsp;开幕
+    </button>
+    <p class="ornament">· · · · ·</p>
+  </section>
+
+  <!-- 游戏界面 -->
+  <section id="game-screen" aria-label="游戏进行中">
+
+    <!-- 回合进度 -->
+    <div class="round-indicator" id="round-indicator" aria-live="polite">
+      <span class="round-label">第</span>
+      <div class="round-pip" id="pip-0" aria-label="第一回合"></div>
+      <div class="round-pip" id="pip-1" aria-label="第二回合"></div>
+      <div class="round-pip" id="pip-2" aria-label="第三回合"></div>
+      <span class="round-label">回</span>
+    </div>
+
+    <!-- 四项指标 -->
+    <div class="stats-panel pattern-border" role="region" aria-label="当前指标">
+      <div class="stat-item" data-stat="attendance">
+        <div class="stat-label"><span>🎭 到场人数</span><span class="stat-value" id="stat-attendance">50</span></div>
+        <div class="stat-track"><div class="stat-fill" id="fill-attendance" style="width:50%"></div></div>
+      </div>
+      <div class="stat-item" data-stat="retention">
+        <div class="stat-label"><span>♾ 留存率</span><span class="stat-value" id="stat-retention">50</span></div>
+        <div class="stat-track"><div class="stat-fill" id="fill-retention" style="width:50%"></div></div>
+      </div>
+      <div class="stat-item" data-stat="actor">
+        <div class="stat-label"><span>🎤 演员状态</span><span class="stat-value" id="stat-actor">50</span></div>
+        <div class="stat-track"><div class="stat-fill" id="fill-actor" style="width:50%"></div></div>
+      </div>
+      <div class="stat-item" data-stat="heritage">
+        <div class="stat-label"><span>📜 传承值</span><span class="stat-value" id="stat-heritage">50</span></div>
+        <div class="stat-track"><div class="stat-fill" id="fill-heritage" style="width:50%"></div></div>
+      </div>
+    </div>
+
+    <!-- 问题卡 -->
+    <div class="question-card" role="main">
+      <span class="scene-tag" id="scene-tag">第一幕</span>
+      <h2 class="question-text" id="question-text">加载中…</h2>
+      <p class="question-context" id="question-context"></p>
+      <div class="choices" id="choices" role="group" aria-label="选择方案"></div>
+
+      <!-- 教师预览 -->
+      <details class="teacher-preview" id="teacher-preview" style="display:none;">
+        <summary>📋 教师视图：各选项数值变化</summary>
+        <div id="teacher-table"></div>
+      </details>
+
+      <!-- 反馈 -->
+      <div class="feedback-box" id="feedback-box" aria-live="polite">
+        <span id="feedback-text"></span>
+        <div class="delta-tags" id="delta-tags"></div>
+      </div>
+
+      <!-- 继续按钮 -->
+      <button class="next-btn" id="next-btn" type="button">继续 →</button>
+    </div>
+
+  </section>
+
+  <!-- 结局界面 -->
+  <section id="ending-screen" aria-label="游戏结局">
+    <div class="ending-icon" id="ending-icon">🎭</div>
+    <div>
+      <div class="ending-title" id="ending-title">结局</div>
+      <div class="ending-subtitle" id="ending-subtitle"></div>
+    </div>
+    <p class="ending-desc" id="ending-desc"></p>
+    <div class="ending-scores" id="ending-scores"></div>
+    <div class="decision-journey" id="decision-journey"></div>
+    <p class="ornament">· · · · ·</p>
+    <button class="restart-btn" id="restart-btn" type="button" aria-label="重新开始游戏">
+      ↺ &nbsp;重新开幕
+    </button>
+  </section>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+  数据区（集中修改题目、选项、结局）
+   ══════════════════════════════════════════════ */
+
+const ROUNDS = [
+  {
+    scene: "第一幕 · 宣传抉择",
+    question: "演出将在两周后开场，票房不足六成。市场部建议你选择推广方式——",
+    context: "剧团经费有限，三条路各有利弊。你的选择将影响今晚进场的那一位陌生观众。",
+    choices: [
+      {
+        label: "A",
+        text: "联合短视频平台做花絮切片，用算法触达年轻人",
+        feedback: "流量涌入，但多是“看个热闹”的偶然观众，对戏曲认知浅、复购意愿低。到场人数大幅提升，留存率却下滑。",
+        deltas: { attendance: +22, retention: -12, actor: +5, heritage: -8 }
+      },
+      {
+        label: "B",
+        text: "走进大学校园做讲座+赠票，精准触达潜在戏迷",
+        feedback: "来的观众少但专注，有人散场后留下来问演员问题。留存率和传承值双升，但到场人数提升有限。",
+        deltas: { attendance: +8, retention: +15, actor: +8, heritage: +18 }
+      },
+      {
+        label: "C",
+        text: "维持老渠道：戏迷协会海报、地铁广告",
+        feedback: "老观众照常来，新观众进不来。数据稳定，但结构老化的问题悄悄加深。",
+        deltas: { attendance: +3, retention: +5, actor: +3, heritage: +3 }
+      }
+    ]
+  },
+  {
+    scene: "第二幕 · 演出困境",
+    question: "演出当晚，主演突发嗓音问题，只能八成状态登台。剧团需要决策——",
+    context: "幕布已经升起，观众等在台下。其中一位是第一次来看戏的年轻人，带着满腔期待。",
+    choices: [
+      {
+        label: "A",
+        text: "照常演出，由主演硬撑到底，保证票房承诺",
+        feedback: "演出质量下降，观众察觉出异样。年轻观众散场后说“和想象的不太一样”。演员状态受损，留存率小幅下滑。",
+        deltas: { attendance: 0, retention: -10, actor: -18, heritage: -5 }
+      },
+      {
+        label: "B",
+        text: "启用备演，并在谢幕前由主演出场致歉致谢",
+        feedback: "备演发挥稳定，主演出场一刻反而引发掌声。观众感受到剧团的诚意，留存率微升，演员状态得以保护。",
+        deltas: { attendance: -5, retention: +12, actor: +8, heritage: +10 }
+      },
+      {
+        label: "C",
+        text: "临时宣布演出取消，全额退票",
+        feedback: "到场人数归零，老观众谅解，但那位第一次来的年轻人，也许不会再来第二次。",
+        deltas: { attendance: -30, retention: -5, actor: +20, heritage: -15 }
+      }
+    ]
+  },
+  {
+    scene: "第三幕 · 传承选择",
+    question: "演出季结束后，剧团收到两份邀约，你只能接受一个——",
+    context: "一份来自商业地产，一份来自教育部门。接哪个，决定了下一代观众是谁。",
+    choices: [
+      {
+        label: "A",
+        text: "接受商业综合体邀约：驻场演出，高频次、短时长折子戏",
+        feedback: "曝光度大增，票房可观，演员收入改善。但高强度演出让状态透支，剧目日趋浅层化。",
+        deltas: { attendance: +20, retention: -8, actor: -15, heritage: -12 }
+      },
+      {
+        label: "B",
+        text: "接受中学进校园项目：每月一次，带学生进剧场体验全本戏",
+        feedback: "来的中学生起初懵懂，但演出后的互动环节触动了几个孩子。传承值显著提升，虽然票房收益不高。",
+        deltas: { attendance: +5, retention: +10, actor: +5, heritage: +25 }
+      },
+      {
+        label: "C",
+        text: "两者各接一半，用商业收入补贴校园项目",
+        feedback: "两线并行压力陡增，演员叫苦。但这是一条可持续的折中路径，各指标温和变动。",
+        deltas: { attendance: +10, retention: +3, actor: -8, heritage: +12 }
+      }
+    ]
+  }
+];
+
+/* ── 结局规则（按优先级匹配，首个命中即返回）── */
+const ENDINGS = [
+  {
+    id: "triumph",
+    icon: "🌟",
+    title: "薪火相传",
+    subtitle: "最佳结局",
+    desc: "你在压力与理想之间找到了那条细线。剧场没有爆满，但留下来的人，都真心喜欢了戏曲。那一位观众，已经买好了下次的票。",
+    condition: (s) => s.retention >= 65 && s.heritage >= 65 && avg(s) >= 58
+  },
+  {
+    id: "growth",
+    icon: "🎋",
+    title: "破土而生",
+    subtitle: "成长结局",
+    desc: "传承的种子撒了出去，但土壤还不够肥沃。有些观众来了又走，有些留了下来。这条路，还很长。",
+    condition: (s) => s.heritage >= 60 && avg(s) >= 50
+  },
+  {
+    id: "popular",
+    icon: "🎪",
+    title: "热闹散场",
+    subtitle: "流量结局",
+    desc: "剧场每晚座无虚席，掌声响彻。但那一位第一次来的观众，下次选择了网剧。戏曲变成了景点，不再是生活。",
+    condition: (s) => s.attendance >= 70 && s.retention < 55
+  },
+  {
+    id: "burnout",
+    icon: "🕯️",
+    title: "台上孤灯",
+    subtitle: "演员困境结局",
+    desc: "演员把最好的岁月给了台上，却没有人看见。剧场在，戏在，观众不在。传承，断在了这一代。",
+    condition: (s) => s.actor < 45 || (s.attendance < 45 && s.heritage < 45)
+  },
+  {
+    id: "struggle",
+    icon: "⚖️",
+    title: "艰难维系",
+    subtitle: "普通结局",
+    desc: "没有奇迹，也没有崩盘。剧团靠着惯性撑着，有人来，有人走。那一位观众，也许还记得那晚的锣鼓声。",
+    condition: () => true
+  }
+];
+
+function avg(s) {
+  return (s.attendance + s.retention + s.actor + s.heritage) / 4;
+}
+
+/* ══════════════════════════════════════════════
+   状态与决策记录
+   ══════════════════════════════════════════════ */
+let state = {
+  round: 0,
+  stats: { attendance: 50, retention: 50, actor: 50, heritage: 50 },
+  chosen: null,
+  done: false
+};
+
+let decisionLog = [];
+
+/* ══════════════════════════════════════════════
+   教师模式检测
+   ══════════════════════════════════════════════ */
+const isTeacher = (() => {
+  const p = new URLSearchParams(window.location.search);
+  return p.get('teacher') === '1';
+})();
+
+if (isTeacher) {
+  document.querySelector('.game-subtitle').insertAdjacentHTML('afterend',
+    '<div style="margin-top:0.5rem"><span class="teacher-badge">🔍 教师模式</span></div>'
+  );
+}
+
+/* ══════════════════════════════════════════════
+   扫码分享初始化
+   ══════════════════════════════════════════════ */
+(function initShare() {
+  var url = window.location.href;
+  var urlEl = document.getElementById('share-url');
+  var qrImg = document.getElementById('qr-img');
+  var copyBtn = document.getElementById('copy-btn');
+
+  // 本地文件时隐藏 QR 区
+  if (url.startsWith('file://')) {
+    document.getElementById('share-section').style.display = 'none';
+    return;
+  }
+
+  urlEl.textContent = url;
+
+  // 用 api.qrserver.com 生成二维码
+  var qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(url);
+  qrImg.src = qrSrc;
+  qrImg.style.display = 'block';
+
+  // 加载失败时隐藏图片，文字链接仍可用
+  qrImg.onerror = function() { qrImg.style.display = 'none'; };
+
+  // 复制链接
+  copyBtn.addEventListener('click', function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function() {
+        copyBtn.textContent = '已复制 ✓';
+        copyBtn.classList.add('copied');
+        setTimeout(function() { copyBtn.textContent = '复制链接'; copyBtn.classList.remove('copied'); }, 2000);
+      });
+    } else {
+      // Fallback
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      copyBtn.textContent = '已复制 ✓';
+      copyBtn.classList.add('copied');
+      setTimeout(function() { copyBtn.textContent = '复制链接'; copyBtn.classList.remove('copied'); }, 2000);
+    }
+  });
+})();
+
+/* ══════════════════════════════════════════════
+   屏幕切换
+   ══════════════════════════════════════════════ */
+function showScreen(id) {
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('game-screen').classList.remove('visible');
+  document.getElementById('ending-screen').classList.remove('visible');
+
+  if (id === 'start') {
+    document.getElementById('start-screen').classList.remove('hidden');
+  } else if (id === 'game') {
+    document.getElementById('game-screen').classList.add('visible');
+  } else if (id === 'ending') {
+    document.getElementById('ending-screen').classList.add('visible');
+  }
+}
+
+/* ══════════════════════════════════════════════
+   游戏流程
+   ══════════════════════════════════════════════ */
+function startGame() {
+  decisionLog = [];
+  state = {
+    round: 0,
+    stats: { attendance: 50, retention: 50, actor: 50, heritage: 50 },
+    chosen: null,
+    done: false
+  };
+  ['attendance','retention','actor','heritage'].forEach(function(k) { updateStatDisplay(k); });
+  showScreen('game');
+  loadRound(0);
+}
+
+function loadRound(index) {
+  state.round = index;
+  state.chosen = null;
+
+  for (var i = 0; i < 3; i++) {
+    var pip = document.getElementById('pip-' + i);
+    pip.className = 'round-pip';
+    if (i < index) pip.classList.add('done');
+    else if (i === index) pip.classList.add('active');
+  }
+
+  var round = ROUNDS[index];
+  document.getElementById('scene-tag').textContent = round.scene;
+  document.getElementById('question-text').textContent = round.question;
+  document.getElementById('question-context').textContent = round.context;
+
+  // 渲染选项
+  var container = document.getElementById('choices');
+  container.innerHTML = '';
+  round.choices.forEach(function(choice, i) {
+    var btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.setAttribute('aria-label', '选项' + choice.label + '：' + choice.text);
+    btn.innerHTML = '<span class="choice-letter">' + choice.label + '</span><span>' + choice.text + '</span>';
+    btn.addEventListener('click', function() { selectChoice(i); });
+    container.appendChild(btn);
+  });
+
+  // 教师预览
+  if (isTeacher) {
+    var tp = document.getElementById('teacher-preview');
+    tp.style.display = 'block';
+    var keys = ['attendance','retention','actor','heritage'];
+    var names = { attendance: '到场人数', retention: '留存率', actor: '演员状态', heritage: '传承值' };
+    var html = '<table><tr><th>选项</th>' + keys.map(function(k) { return '<th>' + names[k] + '</th>'; }).join('') + '</tr>';
+    round.choices.forEach(function(c) {
+      html += '<tr><td><strong>' + c.label + '</strong></td>' +
+        keys.map(function(k) {
+          var v = c.deltas[k] || 0;
+          var cls = v > 0 ? 'td-pos' : v < 0 ? 'td-neg' : '';
+          return '<td class="' + cls + '">' + (v > 0 ? '+' : '') + v + '</td>';
+        }).join('') + '</tr>';
+    });
+    html += '</table>';
+    document.getElementById('teacher-table').innerHTML = html;
+  } else {
+    document.getElementById('teacher-preview').style.display = 'none';
+  }
+
+  // 隐藏反馈和继续
+  document.getElementById('feedback-box').classList.remove('visible');
+  document.getElementById('next-btn').classList.remove('visible');
+  document.getElementById('next-btn').textContent = index < 2 ? '继续 →' : '揭晓结局 →';
+}
+
+/* ══════════════════════════════════════════════
+   选择逻辑
+   ══════════════════════════════════════════════ */
+function selectChoice(idx) {
+  if (state.chosen !== null) return;
+  state.chosen = idx;
+
+  var round = ROUNDS[state.round];
+  var choice = round.choices[idx];
+
+  // 记录决策
+  decisionLog.push({
+    round: state.round + 1,
+    scene: round.scene,
+    label: choice.label,
+    text: choice.text,
+    deltas: choice.deltas
+  });
+
+  // 高亮选中
+  var btns = document.querySelectorAll('.choice-btn');
+  btns.forEach(function(btn, i) {
+    btn.disabled = true;
+    if (i === idx) btn.classList.add('selected');
+  });
+
+  // 应用数值变化
+  applyDeltas(choice.deltas);
+
+  // 显示反馈
+  showFeedback(choice.feedback, choice.deltas);
+
+  // 显示继续
+  document.getElementById('next-btn').classList.add('visible');
+}
+
+function applyDeltas(deltas) {
+  var keys = ['attendance', 'retention', 'actor', 'heritage'];
+  keys.forEach(function(k) {
+    if (deltas[k] !== undefined) {
+      state.stats[k] = Math.min(100, Math.max(0, state.stats[k] + deltas[k]));
+    }
+    updateStatDisplay(k);
+  });
+}
+
+function updateStatDisplay(key) {
+  var val = Math.round(state.stats[key]);
+  var el = document.getElementById('stat-' + key);
+  var fill = document.getElementById('fill-' + key);
+  el.textContent = val;
+  fill.style.width = val + '%';
+
+  el.classList.remove('bumping');
+  void el.offsetWidth;
+  el.classList.add('bumping');
+}
+
+function showFeedback(text, deltas) {
+  document.getElementById('feedback-text').textContent = text;
+
+  var tagContainer = document.getElementById('delta-tags');
+  tagContainer.innerHTML = '';
+
+  var names = {
+    attendance: '到场人数',
+    retention: '留存率',
+    actor: '演员状态',
+    heritage: '传承值'
+  };
+
+  Object.entries(deltas).forEach(function(_ref) {
+    var k = _ref[0], v = _ref[1];
+    if (v === 0) return;
+    var tag = document.createElement('span');
+    tag.className = 'delta-tag ' + (v > 0 ? 'pos' : v < 0 ? 'neg' : 'neu');
+    tag.textContent = names[k] + ' ' + (v > 0 ? '+' : '') + v;
+    tagContainer.appendChild(tag);
+  });
+
+  document.getElementById('feedback-box').classList.add('visible');
+}
+
+/* ══════════════════════════════════════════════
+   回合推进
+   ══════════════════════════════════════════════ */
+function nextRound() {
+  if (state.round < 2) {
+    loadRound(state.round + 1);
+  } else {
+    showEnding();
+  }
+}
+
+/* ══════════════════════════════════════════════
+   结局
+   ══════════════════════════════════════════════ */
+function showEnding() {
+  showScreen('ending');
+
+  var s = state.stats;
+  var ending = ENDINGS.find(function(e) { return e.condition(s); }) || ENDINGS[ENDINGS.length - 1];
+
+  document.getElementById('ending-icon').textContent = ending.icon;
+  document.getElementById('ending-title').textContent = ending.title;
+  document.getElementById('ending-subtitle').textContent = ending.subtitle;
+  document.getElementById('ending-desc').textContent = ending.desc;
+
+  // 分数
+  var scoresEl = document.getElementById('ending-scores');
+  var labels = { attendance: '到场人数', retention: '留存率', actor: '演员状态', heritage: '传承值' };
+  var colors = { attendance: 'var(--color-stat-a)', retention: 'var(--color-stat-b)', actor: 'var(--color-stat-c)', heritage: 'var(--color-stat-d)' };
+  scoresEl.innerHTML = Object.entries(labels).map(function(_ref2) {
+    var k = _ref2[0], name = _ref2[1];
+    return '<div class="ending-score-item"><span class="ending-score-label">' + name + '</span><span class="ending-score-val" style="color:' + colors[k] + '">' + Math.round(s[k]) + '</span></div>';
+  }).join('');
+
+  // 决策旅程
+  var journeyEl = document.getElementById('decision-journey');
+  var sceneNums = ['一', '二', '三'];
+  journeyEl.innerHTML =
+    '<h3>🎬 你的决策旅程</h3>' +
+    decisionLog.map(function(d) {
+      return '<div class="journey-item"><span class="journey-round">' + sceneNums[d.round - 1] + '</span><span class="journey-content"><strong>' + d.scene.split('·')[0].trim() + '</strong>：选择了 <strong>' + d.label + '</strong> — ' + d.text + '</span></div>';
+    }).join('');
+}
+
+/* ══════════════════════════════════════════════
+   重新开始
+   ══════════════════════════════════════════════ */
+function restartGame() {
+  decisionLog = [];
+  state = {
+    round: 0,
+    stats: { attendance: 50, retention: 50, actor: 50, heritage: 50 },
+    chosen: null,
+    done: false
+  };
+
+  ['attendance','retention','actor','heritage'].forEach(function(k) { updateStatDisplay(k); });
+
+  showScreen('start');
+
+  // 重新触发入场动画
+  var ss = document.getElementById('start-screen');
+  ss.style.animation = 'none';
+  void ss.offsetWidth;
+  ss.style.animation = '';
+}
+
+/* ══════════════════════════════════════════════
+   调试钩子
+   ══════════════════════════════════════════════ */
+window.render_game_to_text = function() {
+  return JSON.stringify({
+    screen: document.getElementById('game-screen').classList.contains('visible') ? 'game'
+      : document.getElementById('ending-screen').classList.contains('visible') ? 'ending' : 'start',
+    round: state.round,
+    stats: state.stats,
+    chosen: state.chosen,
+    decisions: decisionLog,
+    isTeacher: isTeacher
+  }, null, 2);
+};
+
+window.set_stats = function(s) {
+  var keys = ['attendance','retention','actor','heritage'];
+  keys.forEach(function(k) {
+    if (s[k] !== undefined) { state.stats[k] = Math.min(100, Math.max(0, s[k])); updateStatDisplay(k); }
+  });
+};
+
+/* ══════════════════════════════════════════════
+   事件绑定（脚本在 </body> 前，元素已就绪）
+   ══════════════════════════════════════════════ */
+document.getElementById('start-btn').addEventListener('click', startGame);
+document.getElementById('next-btn').addEventListener('click', nextRound);
+document.getElementById('restart-btn').addEventListener('click', restartGame);
+</script>
+</body>
+</html>
